@@ -53,9 +53,9 @@
     .hero h1 { font: 500 clamp(3.6rem, 15vw, 9.5rem)/.9 var(--serif); letter-spacing: -.02em }
     .hero h1 i { display: inline-block; font-weight: 400; font-size: .5em; margin: 0 .25em; color: var(--sky) }
     .full { color: var(--sky); margin-top: 1.1rem; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase }
-    .date { font: 600 clamp(1.3rem, 3.4vw, 1.8rem)/1.2 var(--sans); margin-top: 1.4rem; letter-spacing: -.01em }
+    .date { font: 500 clamp(1.2rem, 3vw, 1.6rem)/1.2 var(--sans); margin-top: 1.4rem }
     .count { display: flex; gap: 1.8rem; margin-top: 1.1rem }
-    .count div { font: 600 clamp(2rem, 6vw, 3.2rem)/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+    .count div { font: 500 clamp(2rem, 6vw, 3.2rem)/1 var(--serif); font-variant-numeric: tabular-nums }
     .count small { display: block; font: 500 .75rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--sky); margin-top: .35rem }
     @media (min-width: 820px) {
       .hero { align-items: center }
@@ -77,11 +77,13 @@
     /* ---------- shared type ---------- */
     .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem }
     .pad { padding: 7rem 0 }
-    h2 { font: 600 clamp(2.6rem, 8vw, 5.2rem)/1.02 var(--sans); letter-spacing: -.035em }
-    .eyebrow { font: 500 .8rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--brick); margin-bottom: 1rem }
+    h2 { font: 500 clamp(2.3rem, 5.5vw, 3.6rem)/1.08 var(--serif); letter-spacing: -.01em }
+    .eyebrow { font: 500 .76rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--brick); margin-bottom: 1rem }
     .btn { display: inline-block; margin: .9rem .8rem 0 0; padding: .85rem 1.8rem; background: var(--brick); color: #fff; font-weight: 500; text-decoration: none; border-radius: 980px; font-size: 1.02rem }
     .btn:hover { filter: brightness(1.1) }
     .btn.light { background: #fff; color: var(--night) }
+    .btn.soon { background: transparent; color: var(--mute); border: 1px solid var(--line); cursor: default }
+    .btn.soon:hover { filter: none }
 
     /* ---------- full-bleed parallax images ---------- */
     .bleed { position: relative; overflow: hidden; background: var(--night) }
@@ -94,8 +96,8 @@
     /* ---------- timeline ---------- */
     .event { display: grid; min-width: 0; gap: .4rem 3rem; padding: 2.4rem 0; border-top: 1px solid var(--line) }
     .event:last-child { border-bottom: 1px solid var(--line) }
-    .when { font: 600 1.05rem var(--sans); color: var(--brick); letter-spacing: .01em }
-    .event h3 { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--sans); letter-spacing: -.025em }
+    .when { font: 500 1rem var(--sans); color: var(--brick); letter-spacing: .01em }
+    .event h3 { font: 500 clamp(1.7rem, 3.4vw, 2.2rem)/1.15 var(--serif) }
     .event p { color: var(--mute) }
     @media (min-width: 820px) { .event { grid-template-columns: 16rem 1fr; align-items: baseline } }
 
@@ -115,15 +117,15 @@
     .side { font: italic 500 1.8rem var(--serif); margin: 2.6rem 0 1rem; color: var(--night) }
     .side:first-of-type { margin-top: 2rem }
     .person { padding: 1rem 0; border-top: 1px solid var(--line) }
-    .person h3 { font: 600 1.35rem var(--sans); letter-spacing: -.01em }
+    .person h3 { font: 500 1.25rem var(--sans) }
     .person .role { color: var(--brick); font-size: .9rem; font-weight: 500 }
     .person p { color: var(--mute); font-size: .98rem }
     .tile { padding: 1.4rem 0; border-top: 1px solid var(--line) }
-    .tile h3 { font: 600 1.5rem var(--sans); letter-spacing: -.02em; margin-bottom: .2rem }
+    .tile h3 { font: 500 1.5rem/1.2 var(--serif); margin-bottom: .2rem }
     .tile p { color: var(--mute) }
     details { border-top: 1px solid var(--line); padding: 1.1rem 0 }
     details:last-child { border-bottom: 1px solid var(--line) }
-    summary { cursor: pointer; font: 600 1.3rem/1.3 var(--sans); letter-spacing: -.015em; list-style: none; display: flex; justify-content: space-between; gap: 1rem }
+    summary { cursor: pointer; font: 500 1.15rem/1.35 var(--sans); list-style: none; display: flex; justify-content: space-between; gap: 1rem }
     summary::-webkit-details-marker { display: none }
     summary::after { content: "+"; color: var(--brick); font-weight: 500; transition: transform .25s }
     details[open] summary::after { transform: rotate(45deg) }
@@ -145,6 +147,35 @@
     .rsvp-img { height: 80vh; height: 80svh; min-height: 24rem }
     .rsvp-body { background: var(--night); color: #fff; text-align: center; padding: 6rem 1.5rem }
     .rsvp-body p { max-width: 32rem; margin: 1.2rem auto 0; font-size: 1.2rem }
+    .rsvp-body > p { max-width: 32rem }
+    .rcard { background: #fff; color: var(--ink); border-radius: 24px; padding: 2rem 1.5rem; max-width: 40rem; margin: 2.4rem auto 0; text-align: left; box-shadow: 0 30px 60px rgba(0, 0, 0, .25) }
+    @media (min-width: 640px) { .rcard { padding: 2.6rem 2.4rem } }
+    .rcard h3 { font: 500 1.9rem/1.15 var(--serif); margin-bottom: .5rem }
+    .rcard h3:focus { outline: none }
+    .rcard p { max-width: none; margin: .5rem 0 0; font-size: 1rem; color: var(--mute) }
+    .rcard label, .rcard legend { display: block; font-weight: 500; margin: 1.2rem 0 .4rem; color: var(--ink) }
+    .rcard legend { padding: 0; float: left; width: 100% }
+    .rcard legend + * { clear: both }
+    .rcard fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+    .rcard input[type=text], .rcard input[type=email], .rcard select, .rcard textarea { width: 100%; font: inherit; color: var(--ink); padding: .8rem 1rem; border: 1px solid #c9c9c4; border-radius: 12px; background: #fff }
+    .rcard textarea { min-height: 5.5rem; resize: vertical }
+    .rcard .hint { font-size: .9rem; color: var(--mute); margin: .3rem 0 0 }
+    .rcard .btn { margin: 1.4rem .6rem 0 0; border: 0; cursor: pointer; font: inherit; font-weight: 500; background: var(--brick); color: #fff }
+    .rcard .btn.ghost { background: transparent; color: var(--night); border: 1px solid #c9c9c4 }
+    .rcard .btn:disabled { opacity: .6; cursor: wait }
+    .rcard .person-card { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: .4rem }
+    .rcard .person-card h4 { font: 500 1.25rem var(--sans); margin-top: 1rem }
+    .rcard .opts { display: flex; gap: .6rem; flex-wrap: wrap }
+    .rcard .opt { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .65rem 1.2rem; border: 1px solid #c9c9c4; border-radius: 980px; cursor: pointer; font-weight: 400 }
+    .rcard .opt input { accent-color: var(--brick); width: 1.05rem; height: 1.05rem; margin: 0 }
+    .rcard .opt:has(input:checked) { border-color: var(--night); background: #f1f4f7 }
+    .rcard .rerr { color: var(--brick); font-weight: 500; min-height: 1.4em; margin-top: 1rem }
+    .rcard .rnote { background: #f1f4f7; border-radius: 12px; padding: .8rem 1rem; color: var(--night); margin-top: 1rem }
+    .rcard .sumlist { list-style: none; padding: 0; margin: 1.2rem 0 0 }
+    .rcard .sumlist li { padding: .8rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+    .rcard .sumlist b { font-weight: 600 }
+    .rcard .help { font-size: .95rem; margin-top: 1.6rem }
+    .rcard .help a { color: var(--brick) }
 
     footer { background: var(--night); color: var(--sky); text-align: center; padding: 3rem 1.5rem; font: italic 500 1.4rem var(--serif) }
 
@@ -189,6 +220,7 @@
       }); return f
     }
     const ok = u => u && !u.includes("{{");
+    const isLink = u => /^https?:\/\//i.test(String(u || "").trim());
     const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
     const P = SITE_PUBLIC;
 
@@ -201,7 +233,7 @@
     const target = new Date(P.dateISO).getTime();
     function tick() {
       const ms = target - Date.now(); const c = $("#count");
-      if (ms <= 0) { c.textContent = "Today is the day."; return }
+      if (ms <= 0) { c.textContent = "Today is the day"; return }
       const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
       c.replaceChildren(...[[d, "days"], [h, "hours"], [m, "minutes"]].map(([n, l]) => el("div", {}, String(n), el("small", {}, l))))
     }
@@ -233,7 +265,7 @@
         }
       };
       $("#main").replaceChildren(el("section", { id: "gate", class: "gate" },
-        el("h2", {}, "Join us."),
+        el("h2", {}, "Welcome"),
         el("p", {}, "Enter the password from your invitation to see the details, registry and RSVP."),
         form, msg));
     }
@@ -245,6 +277,130 @@
       let saved = null; try { saved = localStorage.getItem("wpw") } catch (_) { }
       if (saved) { try { render(await decrypt(saved)); return } catch (_) { try { localStorage.removeItem("wpw") } catch (_) { } } }
       showGate();
+    }
+
+    // ---- RSVP: look up an invitation, answer for everyone in the household, edit later ----
+    function rsvpApp(S, mailHref) {
+      const R = S.rsvp, meals = Array.isArray(R.meals) ? R.meals : [];
+      const root = el("div", { class: "rcard" });
+      let ctx = { name: "", code: "" };
+
+      const post = async body => {
+        let res;
+        try { res = await fetch(R.endpoint, { method: "POST", body: JSON.stringify(body) }) }
+        catch (_) { throw new Error("We couldn't reach the RSVP service. Check your connection and try again.") }
+        try { return await res.json() }
+        catch (_) { throw new Error("The RSVP service sent an unexpected reply. Please try again, or contact us.") }
+      };
+      const show = (...kids) => {
+        root.replaceChildren(...kids);
+        const h = root.querySelector("h3"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }) }
+      };
+      const help = () => el("p", { class: "help" }, "Need help? ", ok(R.email) ? el("a", { href: mailHref }, "Email us") : T(R.email), ok(R.phone) ? " or call " + R.phone + "." : ".");
+      const radio = (name, val, label, checked, onchange) => {
+        const i = el("input", { type: "radio", name, value: val }); i.checked = !!checked; if (onchange) i.onchange = onchange;
+        return el("label", { class: "opt" }, i, label);
+      };
+      const field = (id, label, input, hint) => [el("label", { for: id }, label), input, hint ? el("p", { class: "hint" }, hint) : ""];
+      const status = m => m.attending === "Yes" ? "Attending" : m.attending === "No" ? "Can't make it" : "No reply yet";
+
+      function viewFind(msg) {
+        const err = el("p", { class: "rerr", role: "alert" }, msg || "");
+        const name = el("input", { id: "rs-name", type: "text", autocomplete: "name", required: "", value: ctx.name });
+        const code = R.requireCode ? el("input", { id: "rs-code", type: "text", autocomplete: "off", required: "", value: ctx.code }) : null;
+        const btn = el("button", { class: "btn", type: "submit" }, "Find my invitation");
+        const form = el("form", { novalidate: "" }, ...field("rs-name", "Your full name", name, "Type it as it appears on your invitation."),
+          ...(code ? field("rs-code", "Invite code", code, "You'll find it on your invitation.") : []), err, btn);
+        form.onsubmit = async ev => {
+          ev.preventDefault(); err.textContent = ""; btn.disabled = true; btn.textContent = "Searching...";
+          try {
+            const r = await post({ action: "lookup", name: name.value, code: code ? code.value : "" });
+            if (!r.ok) { err.textContent = r.message || "We couldn't find that invitation."; btn.disabled = false; btn.textContent = "Find my invitation"; return }
+            ctx = { name: name.value, code: code ? code.value : "" };
+            viewForm(r.household, r.closed, false);
+          } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = "Find my invitation" }
+        };
+        show(el("h3", {}, "Find your invitation"), el("p", {}, "We'll look up your party so you can reply for everyone at once."), form, help());
+      }
+
+      function viewForm(h, closed) {
+        const answered = h.members.some(m => m.attending);
+        if (closed) {
+          return show(el("h3", {}, "RSVPs are closed"),
+            el("p", {}, "The deadline was " + R.deadline + ". Here's what we have for your party. To change anything, please contact us."),
+            el("ul", { class: "sumlist" }, h.members.map(m => el("li", {}, el("b", {}, m.name), el("span", {}, status(m))))), help());
+        }
+        const err = el("p", { class: "rerr", role: "alert" });
+        const cards = h.members.map((m, i) => {
+          const extra = el("div"), rehExtra = el("div");
+          const diet = el("input", { id: "d" + i, type: "text", maxlength: "300", value: m.dietary });
+          const mealSel = meals.length ? el("select", { id: "m" + i }, el("option", { value: "" }, "Choose one"),
+            ...meals.map(x => { const o = el("option", { value: x }, x); if (x === m.meal) o.selected = true; return o })) : null;
+          const sync = () => {
+            const att = (document.querySelector(`input[name=att${i}]:checked`) || {}).value;
+            const reh = (document.querySelector(`input[name=reh${i}]:checked`) || {}).value;
+            extra.hidden = att !== "Yes" && reh !== "Yes";
+            if (mealSel) mealWrap.hidden = att !== "Yes";
+          };
+          const mealWrap = el("div");
+          if (mealSel) mealWrap.append(...field("m" + i, "Meal", mealSel));
+          extra.append(mealWrap, ...field("d" + i, "Dietary needs or allergies (optional)", diet));
+          const card = el("div", { class: "person-card", "data-i": i },
+            el("h4", {}, m.name),
+            el("fieldset", {}, el("legend", {}, "Will you join us for the ceremony and reception?"),
+              el("div", { class: "opts" }, radio("att" + i, "Yes", "Joyfully accepts", m.attending === "Yes", sync), radio("att" + i, "No", "Regretfully declines", m.attending === "No", sync))),
+            m.rehearsalInvited ? el("fieldset", {}, el("legend", {}, "Will you join us for the rehearsal dinner on Friday?"),
+              el("div", { class: "opts" }, radio("reh" + i, "Yes", "Yes", m.rehearsalAttending === "Yes", sync), radio("reh" + i, "No", "No", m.rehearsalAttending === "No", sync))) : "",
+            extra);
+          setTimeout(sync, 0);
+          return { m, i, card, diet, mealSel };
+        });
+        const song = el("input", { id: "rs-song", type: "text", maxlength: "300", value: h.song });
+        const msg = el("textarea", { id: "rs-msg", maxlength: "300" }); msg.value = h.message;
+        const mail = el("input", { id: "rs-mail", type: "email", autocomplete: "email", value: h.email });
+        const btn = el("button", { class: "btn", type: "submit" }, answered ? "Update my RSVP" : "Send RSVP");
+        const form = el("form", { novalidate: "" }, ...cards.map(c => c.card),
+          el("div", { class: "person-card" }, ...field("rs-song", "Song request (optional)", song, "Something that will get you on the dance floor."),
+            ...field("rs-msg", "A note for us (optional)", msg),
+            ...field("rs-mail", "Email for a confirmation copy (optional)", mail)),
+          err, btn,
+          el("button", { class: "btn ghost", type: "button", onclick: "" }, "Not me"));
+        form.lastChild.onclick = () => { ctx = { name: "", code: "" }; viewFind() };
+        form.onsubmit = async ev => {
+          ev.preventDefault(); err.textContent = "";
+          const answers = [];
+          for (const c of cards) {
+            const att = (form.querySelector(`input[name=att${c.i}]:checked`) || {}).value;
+            const reh = (form.querySelector(`input[name=reh${c.i}]:checked`) || {}).value;
+            if (!att) { err.textContent = "Please answer for " + c.m.name + "."; return }
+            if (c.m.rehearsalInvited && !reh) { err.textContent = "Please answer the rehearsal dinner question for " + c.m.name + "."; return }
+            if (att === "Yes" && c.mealSel && !c.mealSel.value) { err.textContent = "Please choose a meal for " + c.m.name + "."; return }
+            answers.push({ name: c.m.name, attending: att, rehearsalAttending: reh || "", meal: c.mealSel ? c.mealSel.value : "", dietary: c.diet.value });
+          }
+          btn.disabled = true; btn.textContent = "Sending...";
+          try {
+            const r = await post({ action: "save", name: ctx.name, code: ctx.code, answers, song: song.value, message: msg.value, email: mail.value });
+            if (!r.ok) { err.textContent = r.message || "That didn't save. Please try again."; btn.disabled = false; btn.textContent = answered ? "Update my RSVP" : "Send RSVP"; return }
+            viewDone(r.household);
+          } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = answered ? "Update my RSVP" : "Send RSVP" }
+        };
+        show(el("h3", {}, answered ? "Welcome back" : "Your party"),
+          answered ? el("div", { class: "rnote" }, "We already have a reply for you. You can change it below until " + R.deadline + ".") : el("p", {}, "Answer for everyone in your party, then send."),
+          form, help());
+      }
+
+      function viewDone(h) {
+        const going = h.members.filter(m => m.attending === "Yes").length;
+        show(el("h3", {}, "Thank you"),
+          el("p", {}, going ? "We can't wait to celebrate with you." : "We'll miss you, and we're grateful you let us know."),
+          el("ul", { class: "sumlist" }, h.members.map(m => el("li", {}, el("b", {}, m.name), el("span", {}, status(m))))),
+          el("p", {}, "You can change your answers any time until " + R.deadline + "."),
+          el("button", { class: "btn ghost", type: "button", onclick: "" }, "Change my response"), help());
+        root.querySelector("button").onclick = () => viewForm(h, false);
+      }
+
+      viewFind();
+      return root;
     }
 
     // ---- Private content, built only after unlock ----
@@ -260,7 +416,7 @@
       // The weekend: full-bleed banner, then a clean timeline
       main.append(el("section", { id: "details" },
         el("div", { class: "bleed banner" }, px(I.details), el("div", { class: "scrim" }),
-          el("div", { class: "wrap" }, rv(el("p", { class: "eyebrow", style: "color:#fff;opacity:.85" }, P.dateLabel)), rv(el("h2", {}, "The weekend."), 1))),
+          el("div", { class: "wrap" }, rv(el("p", { class: "eyebrow", style: "color:#fff;opacity:.85" }, P.dateLabel)), rv(el("h2", {}, "Schedule"), 1))),
         el("div", { class: "wrap pad" }, S.events.map((e, n) => rv(el("div", { class: "event" },
           el("div", { class: "when" }, T(e.when)),
           el("div", {}, el("h3", {}, e.title),
@@ -269,7 +425,7 @@
       nav.push(["details", "Details"]);
 
       // Wedding party: sticky photo beside the names
-      const pb = el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "The people")), rv(el("h2", {}, "Wedding party."), 1));
+      const pb = el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Standing with us")), rv(el("h2", {}, "Wedding party"), 1));
       ["Maria", "Daniel"].forEach(side => {
         const m = S.party.filter(p => p.side === side); if (!m.length) return;
         pb.append(rv(el("p", { class: "side" }, side + "'s side")));
@@ -283,14 +439,15 @@
 
       // Travel
       main.append(el("section", { id: "travel", class: "split flip" }, el("div", { class: "fig" }, img(I.travel)),
-        el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Getting here")), rv(el("h2", {}, "Travel and stay."), 1),
+        el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Getting here")), rv(el("h2", {}, "Travel & lodging"), 1),
           el("div", { style: "margin-top:2.2rem" }, S.travel.map(t => rv(el("div", { class: "tile" }, el("h3", {}, t.title), el("p", {}, T(t.text)),
-            t.url ? (ok(t.url) ? el("a", { href: t.url }, t.link) : el("span", { class: "todo" }, t.url)) : "")))))));
+            !t.url ? "" : isLink(t.url) ? el("a", { href: t.url }, t.link) : !ok(t.url) ? el("span", { class: "todo" }, t.url)
+              : t.url.trim() === String(t.text).trim() ? "" : el("p", {}, t.link + ": " + t.url))))))));
       nav.push(["travel", "Travel"]);
 
       // FAQ
       main.append(el("section", { id: "faq", class: "split" }, el("div", { class: "fig" }, img(I.faq)),
-        el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Good to know")), rv(el("h2", {}, "Questions."), 1),
+        el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Good to know")), rv(el("h2", {}, "FAQ"), 1),
           el("div", { style: "margin-top:2.2rem" }, S.faqs.map(f => rv(el("details", {}, el("summary", {}, f.q), el("p", {}, T(f.a)))))))));
       nav.push(["faq", "FAQ"]);
 
@@ -302,19 +459,21 @@
       // Registry
       main.append(el("section", { id: "registry", class: "wrap pad" }, el("div", { class: "reg" },
         rv(el("figure", {}, img(I.registry))),
-        el("div", {}, rv(el("p", { class: "eyebrow" }, "Registry")), rv(el("h2", {}, "A gift, if you wish."), 1),
+        el("div", {}, rv(el("p", { class: "eyebrow" }, "Gifts")), rv(el("h2", {}, "Registry"), 1),
           rv(el("p", { style: "margin:1.4rem 0 .4rem;color:var(--mute)" }, T(S.registryNote)), 2),
-          rv(el("div", {}, S.registry.map(r => ok(r.url) ? el("a", { class: "btn", href: r.url }, r.name) : el("span", { class: "btn todo" }, r.name + " " + r.url))), 2)))));
+          rv(el("div", {}, S.registry.map(r => isLink(r.url) ? el("a", { class: "btn", href: r.url }, r.name) : !ok(r.url) ? el("span", { class: "btn todo" }, r.name + " " + r.url) : el("span", { class: "btn soon" }, r.name + " · " + r.url))), 2)))));
       nav.push(["registry", "Registry"]);
 
-      // RSVP: full-bleed photo with the details on top
+      // RSVP: full-bleed photo, then a lookup-and-reply card
       const R = S.rsvp;
+      const mailHref = "mailto:" + R.email + "?subject=RSVP%20-%20" + encodeURIComponent(P.dateLabel);
+      const live = ok(R.endpoint);
       main.append(el("section", { id: "rsvp" },
         el("div", { class: "bleed rsvp-img", role: "img", "aria-label": I.rsvp.alt }, px(I.rsvp)),
-        el("div", { class: "rsvp-body" }, rv(el("p", { class: "eyebrow", style: "color:#fff;opacity:.85" }, "Kindly reply by ", T(R.deadline))), rv(el("h2", {}, "RSVP."), 1),
-          rv(el("p", {}, "Include your meal and dietary needs."), 2),
-          rv(el("div", {}, ok(R.formUrl) && R.formUrl ? el("a", { class: "btn light", href: R.formUrl }, "Open RSVP form") : "",
-            ok(R.email) ? el("a", { class: "btn light", href: "mailto:" + R.email + "?subject=RSVP%20-%20" + encodeURIComponent(P.dateLabel) }, "Reply by email") : el("p", {}, "Email: ", T(R.email))), 2),
+        el("div", { class: "rsvp-body" }, rv(el("p", { class: "eyebrow", style: "color:#fff;opacity:.85" }, "Kindly reply by ", T(R.deadline))), rv(el("h2", {}, "RSVP"), 1),
+          live ? rv(rsvpApp(S, mailHref), 2) : rv(el("div", {},
+            isLink(R.formUrl) ? el("a", { class: "btn light", href: R.formUrl }, "Open RSVP form")
+              : el("p", {}, "Online RSVP is coming soon. Check back here before " + R.deadline + ".")), 2),
           rv(el("p", { style: "font-size:1rem;opacity:.85" }, "Questions? ", T(R.phone)), 2))));
       nav.push(["rsvp", "RSVP"]);
 

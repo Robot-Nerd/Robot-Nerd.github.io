@@ -1,0 +1,11 @@
+# Private source: contact details, photos, RSVP script. Never commit.
+private/
+KEEP-PRIVATE/
+RSVP-SETUP/
+UPLOAD-TO-GITHUB/
+*.zip
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
