@@ -492,7 +492,7 @@
       nav.push(["details", "Details"]);
 
       // Wedding party: sticky photo beside the names
-      const pb = el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Standing with us")), rv(el("h2", {}, "Wedding party"), 1));
+      const pb = el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Standing with us")), rv(el("h2", {}, "Wedding Party"), 1));
       ["Maria", "Daniel"].forEach(side => {
         const m = S.party.filter(p => p.side === side); if (!m.length) return;
         pb.append(rv(el("p", { class: "side" }, side + "'s side")));
@@ -506,7 +506,7 @@
 
       // Travel
       main.append(el("section", { id: "travel", class: "split flip" }, el("div", { class: "fig" }, img(I.travel)),
-        el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Getting here")), rv(el("h2", {}, "Travel & lodging"), 1),
+        el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Getting here")), rv(el("h2", {}, "Travel & Lodging"), 1),
           el("div", { style: "margin-top:2.2rem" }, S.travel.map(t => rv(el("div", { class: "tile" }, el("h3", {}, t.title), el("p", {}, T(t.text)),
             !t.url ? "" : isLink(t.url) ? el("a", { href: t.url }, t.link) : !ok(t.url) ? el("span", { class: "todo" }, t.url)
               : t.url.trim() === String(t.text).trim() ? "" : el("p", {}, t.link + ": " + t.url))))))));
