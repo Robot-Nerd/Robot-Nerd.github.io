@@ -222,7 +222,7 @@
     .rcard .sumlist li { padding: .8rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap }
     .rcard .sumlist b { font-weight: 600 }
     .rcard .help { font-size: .95rem; margin-top: 1.6rem }
-    .rcard .help a { color: var(--rose) }
+    .rcard .help a, .rcard .rnote a { color: var(--rose) }
 
     footer { background: var(--forest); color: var(--blush); text-align: center; padding: 3rem var(--gr) calc(3rem + env(safe-area-inset-bottom)) var(--gl); font: italic 500 1.4rem var(--serif) }
 
@@ -263,8 +263,8 @@
   <main id="main"></main>
   <footer id="foot"></footer>
 
-  <script src="site-public.js?v=2"></script>
-  <script src="site.enc.js?v=2" onerror="window.ENC_MISSING=true"></script>
+  <script src="site-public.js?v=3"></script>
+  <script src="site.enc.js?v=3" onerror="window.ENC_MISSING=true"></script>
   <script>
     const $ = (s) => document.querySelector(s);
     function el(tag, attrs = {}, ...kids) {
@@ -372,6 +372,7 @@
         const h = root.querySelector("h3"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }) }
       };
       const help = () => el("p", { class: "help" }, "Need help? ", ok(R.email) ? el("a", { href: mailHref }, "Email us") : T(R.email), ok(R.phone) ? " or call " + R.phone + "." : ".");
+      const who = m => m.guestName ? m.guestName + " (" + m.name + ")" : m.name;
       const radio = (name, val, label, checked, onchange) => {
         const i = el("input", { type: "radio", name, value: val }); i.checked = !!checked; if (onchange) i.onchange = onchange;
         return el("label", { class: "opt" }, i, label);
@@ -384,7 +385,7 @@
         const name = el("input", { id: "rs-name", type: "text", autocomplete: "name", required: "", value: ctx.name });
         const code = R.requireCode ? el("input", { id: "rs-code", type: "text", autocomplete: "off", required: "", value: ctx.code }) : null;
         const btn = el("button", { class: "btn", type: "submit" }, "Find my invitation");
-        const form = el("form", { novalidate: "" }, ...field("rs-name", "Your full name", name, "Type it as it appears on your invitation."),
+        const form = el("form", { novalidate: "" }, ...field("rs-name", "Your first and last name", name, "Use the name of anyone in your party, like \"Maria Clarke.\" We'll find your whole group."),
           ...(code ? field("rs-code", "Invite code", code, "You'll find it on your invitation.") : []), err, btn);
         form.onsubmit = async ev => {
           ev.preventDefault(); err.textContent = ""; btn.disabled = true; btn.textContent = "Searching...";
@@ -403,11 +404,12 @@
         if (closed) {
           return show(el("h3", {}, "RSVPs are closed"),
             el("p", {}, "The deadline was " + R.deadline + ". Here's what we have for your party. To change anything, please contact us."),
-            el("ul", { class: "sumlist" }, h.members.map(m => el("li", {}, el("b", {}, m.name), el("span", {}, status(m))))), help());
+            el("ul", { class: "sumlist" }, h.members.map(m => el("li", {}, el("b", {}, who(m)), el("span", {}, status(m))))), help());
         }
         const err = el("p", { class: "rerr", role: "alert" });
         const cards = h.members.map((m, i) => {
           const extra = el("div"), rehExtra = el("div");
+          const plus = m.plusOne ? el("input", { id: "g" + i, type: "text", maxlength: "100", autocomplete: "off", value: m.guestName || "" }) : null;
           const diet = el("input", { id: "d" + i, type: "text", maxlength: "300", value: m.dietary });
           const mealSel = meals.length ? el("select", { id: "m" + i }, el("option", { value: "" }, "Choose one"),
             ...meals.map(x => { const o = el("option", { value: x }, x); if (x === m.meal) o.selected = true; return o })) : null;
@@ -419,6 +421,7 @@
           };
           const mealWrap = el("div");
           if (mealSel) mealWrap.append(...field("m" + i, "Meal", mealSel));
+          if (plus) extra.append(...field("g" + i, "Your guest's first and last name", plus, "Not sure yet? Leave it blank and add it before " + R.deadline + "."));
           extra.append(mealWrap, ...field("d" + i, "Dietary needs or allergies (optional)", diet));
           const card = el("div", { class: "person-card", "data-i": i },
             el("h4", {}, m.name),
@@ -428,13 +431,14 @@
               el("div", { class: "opts" }, radio("reh" + i, "Yes", "Yes", m.rehearsalAttending === "Yes", sync), radio("reh" + i, "No", "No", m.rehearsalAttending === "No", sync))) : "",
             extra);
           setTimeout(sync, 0);
-          return { m, i, card, diet, mealSel };
+          return { m, i, card, diet, mealSel, plus };
         });
         const song = el("input", { id: "rs-song", type: "text", maxlength: "300", value: h.song });
         const msg = el("textarea", { id: "rs-msg", maxlength: "300" }); msg.value = h.message;
         const mail = el("input", { id: "rs-mail", type: "email", autocomplete: "email", value: h.email });
         const btn = el("button", { class: "btn", type: "submit" }, answered ? "Update my RSVP" : "Send RSVP");
         const form = el("form", { novalidate: "" }, ...cards.map(c => c.card),
+          el("p", { class: "rnote" }, "Hoping to bring someone who isn't listed here? Please ", ok(R.email) ? el("a", { href: mailHref }, "reach out to us") : "reach out to us", " first."),
           el("div", { class: "person-card" }, ...field("rs-song", "Song request (optional)", song, "Something that will get you on the dance floor."),
             ...field("rs-msg", "A note for us (optional)", msg),
             ...field("rs-mail", "Email for a confirmation copy (optional)", mail)),
@@ -450,7 +454,7 @@
             if (!att) { err.textContent = "Please answer for " + c.m.name + "."; return }
             if (c.m.rehearsalInvited && !reh) { err.textContent = "Please answer the rehearsal dinner question for " + c.m.name + "."; return }
             if (att === "Yes" && c.mealSel && !c.mealSel.value) { err.textContent = "Please choose a meal for " + c.m.name + "."; return }
-            answers.push({ name: c.m.name, attending: att, rehearsalAttending: reh || "", meal: c.mealSel ? c.mealSel.value : "", dietary: c.diet.value });
+            answers.push({ name: c.m.name, attending: att, rehearsalAttending: reh || "", meal: c.mealSel ? c.mealSel.value : "", dietary: c.diet.value, ...(c.plus ? { guestName: c.plus.value } : {}) });
           }
           btn.disabled = true; btn.textContent = "Sending...";
           try {
@@ -468,7 +472,7 @@
         const going = h.members.filter(m => m.attending === "Yes").length;
         show(el("h3", {}, "Thank you"),
           el("p", {}, going ? "We can't wait to celebrate with you." : "We'll miss you, and we're grateful you let us know."),
-          el("ul", { class: "sumlist" }, h.members.map(m => el("li", {}, el("b", {}, m.name), el("span", {}, status(m))))),
+          el("ul", { class: "sumlist" }, h.members.map(m => el("li", {}, el("b", {}, who(m)), el("span", {}, status(m))))),
           el("p", {}, "You can change your answers any time until " + R.deadline + "."),
           el("button", { class: "btn ghost", type: "button", onclick: "" }, "Change my response"), help());
         root.querySelector("button").onclick = () => viewForm(h, false);
@@ -549,7 +553,7 @@
           live ? rv(rsvpApp(S, mailHref), 2) : rv(el("div", {},
             isLink(R.formUrl) ? el("a", { class: "btn light", href: R.formUrl }, "Open RSVP form")
               : el("p", {}, "Online RSVP is coming soon. Check back here before " + R.deadline + ".")), 2),
-          rv(el("p", { style: "font-size:1rem;opacity:.85" }, "Questions? ", T(R.phone)), 2))));
+          live ? "" : rv(el("p", { style: "font-size:1rem;opacity:.85" }, "Questions? ", T(R.phone)), 2))));
       nav.push(["rsvp", "RSVP"]);
 
       nav.forEach(([id, l]) => $("#nav").append(el("a", { href: "#" + id }, l)));
