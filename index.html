@@ -263,8 +263,8 @@
   <main id="main"></main>
   <footer id="foot"></footer>
 
-  <script src="site-public.js?v=3"></script>
-  <script src="site.enc.js?v=3" onerror="window.ENC_MISSING=true"></script>
+  <script src="site-public.js?v=4"></script>
+  <script src="site.enc.js?v=4" onerror="window.ENC_MISSING=true"></script>
   <script>
     const $ = (s) => document.querySelector(s);
     function el(tag, attrs = {}, ...kids) {
@@ -527,7 +527,7 @@
       // FAQ
       main.append(el("section", { id: "faq", class: "split" }, el("div", { class: "fig" }, img(I.faq)),
         el("div", { class: "body" }, rv(el("p", { class: "eyebrow" }, "Good to know")), rv(el("h2", {}, "FAQ"), 1),
-          el("div", { style: "margin-top:2.2rem" }, S.faqs.map(f => rv(el("details", {}, el("summary", {}, f.q), el("p", {}, T(f.a)))))))));
+          el("div", { style: "margin-top:2.2rem" }, S.faqs.map(f => rv(el("details", {}, el("summary", {}, f.q), el("p", {}, T(f.a)), isLink(f.url) ? el("p", {}, el("a", { href: f.url }, f.link || "Read more")) : "")))))));
       nav.push(["faq", "FAQ"]);
 
       // Three-up photo moment
