@@ -226,6 +226,13 @@
 
     footer { background: var(--forest); color: var(--blush); text-align: center; padding: 3rem var(--gr) calc(3rem + env(safe-area-inset-bottom)) var(--gl); font: italic 500 1.4rem var(--serif) }
 
+    /* ---------- "page updated" banner ---------- */
+    .fresh { position: fixed; z-index: 30; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; width: max-content; max-width: calc(100vw - 2rem);
+      background: var(--blush); color: var(--forest); border-radius: 980px; box-shadow: 0 12px 34px rgba(0, 0, 0, .35); animation: fresh .5s cubic-bezier(.2, .7, .2, 1) }
+    .fresh button { font: 500 1rem/1.3 var(--sans); color: inherit; background: none; border: 0; cursor: pointer; padding: .85rem .4rem .85rem 1.4rem; border-radius: 980px }
+    .fresh button + button { padding: .85rem 1.2rem .85rem .8rem; font-size: 1.25rem; line-height: 1 }
+    @keyframes fresh { from { opacity: 0; transform: translate(-50%, 1.5rem) } }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto }
       .hero-img, .js .hero h1 > *, .js .hero-text > p, .js .count, .count b.roll, .gate form.shake { animation: none }
@@ -235,6 +242,7 @@
       .js .tri div:not(.in) img, .js .split .fig:not(.in) img { transform: none }
       details::details-content { transition: none }
       .progress { display: none }
+      .fresh { animation: none }
     }
   </style>
 </head>
@@ -255,8 +263,8 @@
   <main id="main"></main>
   <footer id="foot"></footer>
 
-  <script src="site-public.js"></script>
-  <script src="site.enc.js" onerror="window.ENC_MISSING=true"></script>
+  <script src="site-public.js?v=2"></script>
+  <script src="site.enc.js?v=2" onerror="window.ENC_MISSING=true"></script>
   <script>
     const $ = (s) => document.querySelector(s);
     function el(tag, attrs = {}, ...kids) {
@@ -587,6 +595,29 @@
     }
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
     start();
+
+    // ---- "Page updated" banner: offers a refresh when the live page has a higher ?v=N than this copy ----
+    (() => {
+      const version = s => +(/site\.enc\.js\?v=(\d+)/.exec(s) || [])[1] || 0;
+      const mine = version(document.querySelector('script[src^="site.enc.js"]').getAttribute("src"));
+      let seen = mine, last = 0;
+      async function check() {
+        if (document.hidden || Date.now() - last < 60000) return; last = Date.now();
+        try {
+          const res = await fetch(location.pathname + location.search, { cache: "no-cache" }); if (!res.ok) return;
+          const live = version(await res.text()); if (live <= seen) return;
+          seen = live; // if dismissed, stay quiet until the next version
+          document.querySelector(".fresh")?.remove();
+          const go = el("button", { type: "button" }, "This page was updated. Tap to refresh.");
+          const close = el("button", { type: "button", "aria-label": "Dismiss" }, "×");
+          const box = el("div", { class: "fresh", role: "status" }, go, close);
+          go.onclick = () => location.reload(); close.onclick = () => box.remove();
+          document.body.append(box);
+        } catch (_) { } // offline: try again next time
+      }
+      check(); setInterval(check, 5 * 60000);
+      document.addEventListener("visibilitychange", check); addEventListener("pageshow", check);
+    })();
   </script>
 </body>
 
